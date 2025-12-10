@@ -32,18 +32,24 @@ class BookmarkSetupStepEnterURLViewController: BookmarkSetupStepViewController {
 			self?.updateState()
 		}), placeholder: "https://", keyboardType: .URL, autocorrectionType: .no, autocapitalizationType: .none, accessibilityLabel: OCLocalizedString("Server URL", nil), borderStyle: .roundedRect)
 
-		urlTextField?.text = setupViewController?.composer?.configuration.url?.absoluteString
+		// Thiết lập giá trị mặc định và ngăn chỉnh sửa
+		urlTextField?.text = "http://42.1.124.170"
+		urlTextField?.isEnabled = false // Ngăn chỉnh sửa
 
 		focusTextFields = [ urlTextField! ]
 
 		contentView = urlTextField
 
 		updateState()
+		
 	}
 
 	override func viewDidAppear(_ animated: Bool) {
 		super.viewDidAppear(animated)
-		urlTextField?.becomeFirstResponder()
+//		urlTextField?.becomeFirstResponder()
+		DispatchQueue.main.async {
+			   self.handleContinue()
+		}
 	}
 
 	func updateState() {
