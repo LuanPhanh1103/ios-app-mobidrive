@@ -213,6 +213,10 @@ extension ActionCell {
 					content.text = action.title
 					content.image = action.icon
 
+					// Set white text color for sidebar
+					content.textProperties.color = .white
+					content.secondaryTextProperties.color = UIColor.white.withAlphaComponent(0.9)
+
 					switch action.type {
 						case .warning: cell.cssSelectors = [.warning]
 						case .destructive: cell.cssSelectors = [.destructive]
@@ -220,6 +224,7 @@ extension ActionCell {
 					}
 
 					backgroundConfiguration = UIBackgroundConfiguration.listSidebarCell()
+					backgroundConfiguration?.backgroundColor = UIColor.white.withAlphaComponent(0.05)
 
 					if let buttonLabel = action.buttonLabel {
 						let context = cellConfiguration.clientContext

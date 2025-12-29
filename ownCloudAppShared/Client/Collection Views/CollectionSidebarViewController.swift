@@ -74,7 +74,8 @@ open class CollectionSidebarViewController: CollectionViewController {
 
 	public override func applyThemeCollection(theme: Theme, collection: ThemeCollection, event: ThemeEvent) {
 		super.applyThemeCollection(theme: theme, collection: collection, event: event)
-		view.backgroundColor = collection.css.getColor(.fill, for: collectionView) // collection.tableGroupBackgroundColor
+		// Make view background transparent to show custom background
+		view.backgroundColor = .clear
 	}
 
 	open override var cssAutoSelectors: [ThemeCSSSelector] {
