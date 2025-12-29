@@ -275,7 +275,14 @@ extension SavedSearchCell {
 				}
 			})
 
-			cell.backgroundConfiguration = .listSidebarCell()
+			// Set white text color for sidebar
+			content.textProperties.color = .white
+			content.secondaryTextProperties.color = UIColor.white.withAlphaComponent(0.9)
+
+			var backgroundConfig = UIBackgroundConfiguration.listSidebarCell()
+			backgroundConfig.backgroundColor = UIColor.white.withAlphaComponent(0.05)
+
+			cell.backgroundConfiguration = backgroundConfig
 			cell.contentConfiguration = content
 			cell.accessibilityTraits = .button
 			cell.applyThemeCollection(theme: Theme.shared, collection: Theme.shared.activeCollection, event: .initial)

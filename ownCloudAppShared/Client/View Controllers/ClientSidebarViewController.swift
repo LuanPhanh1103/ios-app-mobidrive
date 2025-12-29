@@ -47,9 +47,14 @@ public class ClientSidebarViewController: CollectionSidebarViewController, Navig
 
 	var selectionChangeObservation: NSKeyValueObservation?
 	var combinedSectionsDatasource: OCDataSourceComposition?
+	var backgroundImageView: UIImageView?
+	var logoHeaderView: UIView?
 
 	override public func viewDidLoad() {
 		super.viewDidLoad()
+
+		// Add beautiful background image to sidebar
+		setupSidebarBackground()
 
 		// Disable dragging of items, so keyboard control does
 		// not include "Drag Item" in the accessibility actions
@@ -283,6 +288,77 @@ public class ClientSidebarViewController: CollectionSidebarViewController, Navig
 				OCBookmarkManager.shared.replaceBookmarks(reorderedBookmarks)
 			}
 		}
+	}
+
+	// MARK: - Sidebar Background
+	private func setupSidebarBackground() {
+		// Create background image view
+		let backgroundImage = UIImageView(image: UIImage(named: "sidebar-background"))
+		backgroundImage.contentMode = .scaleAspectFill
+		backgroundImage.clipsToBounds = true
+		backgroundImage.translatesAutoresizingMaskIntoConstraints = false
+
+		// Insert background behind collection view
+		view.insertSubview(backgroundImage, at: 0)
+
+		// Set constraints to fill the entire view
+		NSLayoutConstraint.activate([
+			backgroundImage.topAnchor.constraint(equalTo: view.topAnchor),
+			backgroundImage.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+			backgroundImage.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+			backgroundImage.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+		])
+
+		// Make collection view background transparent to show the background image
+		collectionView.backgroundColor = .clear
+
+		// Store reference
+		backgroundImageView = backgroundImage
+
+		// Add logo footer at the bottom - ABOVE collection view
+		addLogoFooter()
+	}
+
+	private func addLogoFooter() {
+		// Create footer container with clear background
+		let footerContainer = UIView()
+		footerContainer.backgroundColor = .clear
+		footerContainer.translatesAutoresizingMaskIntoConstraints = false
+
+		// Create logo image view - try sidebar-logo first, fallback to branding-login-logo
+		let logoImage = UIImage(named: "sidebar-logo") ?? UIImage(named: "branding-login-logo")
+		let logoImageView = UIImageView(image: logoImage)
+		logoImageView.contentMode = .scaleAspectFit
+		logoImageView.translatesAutoresizingMaskIntoConstraints = false
+		logoImageView.backgroundColor = .clear
+
+		footerContainer.addSubview(logoImageView)
+
+		// Add footer container ABOVE collection view (higher z-index)
+		view.addSubview(footerContainer)
+		view.bringSubviewToFront(footerContainer)
+
+		NSLayoutConstraint.activate([
+			// Footer container constraints - pin to bottom of view
+			footerContainer.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor),
+			footerContainer.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+			footerContainer.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+			footerContainer.heightAnchor.constraint(equalToConstant: 200),
+
+			// Logo constraints - centered in footer with padding
+			logoImageView.centerXAnchor.constraint(equalTo: footerContainer.centerXAnchor),
+			logoImageView.centerYAnchor.constraint(equalTo: footerContainer.centerYAnchor),
+			logoImageView.leadingAnchor.constraint(greaterThanOrEqualTo: footerContainer.leadingAnchor, constant: 20),
+			logoImageView.trailingAnchor.constraint(lessThanOrEqualTo: footerContainer.trailingAnchor, constant: -20),
+			logoImageView.heightAnchor.constraint(equalToConstant: 150)
+		])
+
+		// Store reference
+		logoHeaderView = footerContainer
+
+		// Adjust collection view to have space at bottom for logo
+		collectionView.contentInset.bottom += 200
+		collectionView.scrollIndicatorInsets.bottom += 200
 	}
 }
 

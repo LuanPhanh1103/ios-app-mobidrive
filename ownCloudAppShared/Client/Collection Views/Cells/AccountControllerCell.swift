@@ -48,11 +48,11 @@ class AccountControllerCell: ThemeableCollectionViewListCell {
 
 		titleLabel.font = UIFont.preferredFont(forTextStyle: .title3, with: .bold)
 		titleLabel.adjustsFontForContentSizeCategory = true
+		titleLabel.textColor = .white
 
 		detailLabel.font = UIFont.preferredFont(forTextStyle: .footnote)
 		detailLabel.adjustsFontForContentSizeCategory = true
-
-		detailLabel.textColor = UIColor.gray
+		detailLabel.textColor = UIColor.white.withAlphaComponent(0.8)
 
 		let symbolConfig = UIImage.SymbolConfiguration(pointSize: 10)
 
@@ -339,13 +339,23 @@ class AccountControllerCell: ThemeableCollectionViewListCell {
 	open override func applyThemeCollection(theme: Theme, collection: ThemeCollection, event: ThemeEvent) {
 		var backgroundConfig = UIBackgroundConfiguration.listSidebarCell()
 		backgroundConfig.cornerRadius = 10
-		backgroundConfig.backgroundColor = UIColor(white: 1.0, alpha: 0.8)
+		// Use very transparent background to show the beautiful background image clearly
+		backgroundConfig.backgroundColor = UIColor(white: 1.0, alpha: 0.05)
 
 		if let backgroundColor = collection.css.getColor(.fill, for: self) {
-			backgroundConfig.backgroundColor = backgroundColor
+			// Apply very low alpha to make background image visible
+			backgroundConfig.backgroundColor = backgroundColor.withAlphaComponent(0.05)
 		}
 		if let cornerRadius = collection.css.getCGFloat(.cornerRadius, for: self) {
 			backgroundConfig.cornerRadius = cornerRadius
+		}
+
+		// Force white text color for all labels
+		var contentConfig = self.contentConfiguration as? UIListContentConfiguration
+		contentConfig?.textProperties.color = .white
+		contentConfig?.secondaryTextProperties.color = UIColor.white.withAlphaComponent(0.9)
+		if let contentConfig = contentConfig {
+			self.contentConfiguration = contentConfig
 		}
 
 		var disconnectButtonConfig = disconnectButton.configuration
